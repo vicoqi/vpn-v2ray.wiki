@@ -58,3 +58,116 @@ V2Ray 脚本安装完成
 此时你可以复制 URL 到相关软件 (例如 v2rayN) 去测试一下是否正常使用。
 
 如果无法正常使用，请尝试使用 v2ray add ss 添加一个 SS 来再测试一下
+
+## 管理面板
+安装完成后，输入 v2ray 就能看到管理面板，如下图片所示
+![image](https://github.com/vicoqi/vpn-v2ray/assets/17984364/879f4d69-6251-44ee-9ae4-c6cd8ebd6e5b)
+提示，如果你不想执行任何功能，直接按 Enter 回车退出即可。
+
+## 无法使用
+无法使用一般都是两种情况，一是无法连接上端口，二是客户端内核支持有问题。
+
+如果你的 VPS 有外部防火墙，请确保你已经开放了端口
+
+测试端口是否能连接上：
+
+打开：https://tcp.ping.pe/
+
+写上你的 VPS IP 跟端口；内容为 ip:端口，示例：1.1.1.1:443，然后点击 Go；或者直接回车
+
+如果显示 successful；证明端口能连接；如果显示 failed；那是无法连接上端口。
+
+提醒，你可以使用 v2ray ip 查看 VPS IP。
+
+关闭防火墙，执行如下命令：
+```
+systemctl stop firewalld; systemctl disable firewalld; ufw disable
+```
+
+关闭防火墙之后再测试一下端口是否通，如果不通，你可能还有外部防火墙没关，必须要能连接上端口才能正常使用。
+
+如果能连接上端口，那就继续
+
+使用 `v2ray add ss` 添加一个 SS 看看能不能正常使用，如果正常使用，证明运行没有问题。
+
+提醒，默认安装的 V2Ray 内核为最新版本
+
+如果无法使用，可能是你客户端的内核太旧
+
+请尝试使用不同的客户端进行测试；比如 v2rayN；v2rayNG 等
+
+请尝试设置 VMessAEAD，某些客户端会有相关选项
+
+某些客户端得把 额外id(alterid) 填写为 0；比如垃圾苹果那边的东西
+
+解决方案一，请尝试将服务器端的内核版本降级
+
+使用 v2ray update core 4.45.2 降级即可
+
+解决方案二，升级客户端内核
+`备注，请尽量将客户端内核和服务器端内核保持一致！内核版本低于 5 可能会出现莫名其妙的问题`
+
+## 快速入门
+
+V2Ray 脚本简化了很多流程，例如我们常用的是 (添加、更改、查看、删除) 配置，以下内容让你可以快速掌握使用
+
+添加配置：
+
+v2ray add -> 添加配置
+
+v2ray add ss -> 添加一个 Shadowsocks 配置
+
+v2ray add tcp -> 添加一个 VMess-TCP 配置
+
+v2ray add kcpd -> 添加一个 VMess-mKCP-dynamic-port 动态端口配置
+
+备注，使用 v2ray add 添加配置的时候，仅 *TLS 相关协议配置必须提供域名，其他均可自动化处理。
+
+如需查看更多 add 参数用法，请查看下面的 add 说明
+
+–
+
+更改配置：
+
+v2ray change -> 更改配置
+
+v2ray change tcp -> 更改 TCP 相关配置
+
+v2ray change tcp port auto -> 更改 TCP 相关配置的端口，端口使用自动创建，也可以使用 v2ray port tcp auto
+
+v2ray change kcp id auto -> 更改 mKCP 相关配置的 UUID，UUID 使用自动创建，也可以使用 v2ray id tcp auto
+
+如需查看更多 change 参数用法，请查看下面的 change 说明
+
+–
+
+查看配置：
+
+v2ray info -> 查看配置
+
+v2ray info tcp -> 查看 TCP 相关配置
+
+v2ray info kcp -> 查看 kcp 相关配置
+
+–
+
+删除配置：
+
+v2ray del -> 删除配置
+
+v2ray del kcp -> 删除 KCP 相关配置
+
+v2ray del tcp -> 删除 TCP 相关配置
+
+提醒，谨慎使用 del 参数
+
+–
+
+非常棒！你已经掌握最常用的功能 (添加、更改、查看、删除)
+
+add / change / info / del ： 添加、更改、查看、删除
+
+对于绝大多数用户来说
+
+使用 v2ray add 添加配置，使用 v2ray change v2ray info v2ray del 来 (更改、查看、删除) 配置即可。
+`提醒，如果只匹配到一个配置时则自动选择该配置，否则将显示匹配到的配置列表，要求选择其中一个配置`
