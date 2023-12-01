@@ -1,3 +1,7 @@
+也可以参考这个文件：https://toutyrater.github.io/prep/install.html
+里面有时间校准的方式
+
+
 支持协议列表
 VMess-TCP
 VMess-mKCP
