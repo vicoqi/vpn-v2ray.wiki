@@ -37,10 +37,14 @@ Xray 脚本
 系统支持：Ubuntu，Debian，CentOS，推荐使用 Ubuntu 22，谨慎使用 CentOS，脚本可能无法正常运行！
 
 执行如下命令：
-
+```
 bash <(wget -qO- -o- https://git.io/v2ray.sh)
+```
+
 安装完成
 当你执行了上面的安装命令，并且没有错误提示的话，那么你就能看到类似下面的图片
+![image](https://github.com/vicoqi/vpn-v2ray/assets/17984364/f0c60702-fdcf-48e1-b393-35fa9928aeb3)
+
 
 V2Ray 脚本安装完成
 脚本特意弄了一个时间显示，给反馈用来检测安装时间的…
