@@ -62,6 +62,7 @@ V2Ray 脚本安装完成
 ## 管理面板
 安装完成后，输入 v2ray 就能看到管理面板，如下图片所示
 ![image](https://github.com/vicoqi/vpn-v2ray/assets/17984364/879f4d69-6251-44ee-9ae4-c6cd8ebd6e5b)
+
 提示，如果你不想执行任何功能，直接按 Enter 回车退出即可。
 
 ## 无法使用
@@ -171,3 +172,61 @@ add / change / info / del ： 添加、更改、查看、删除
 
 使用 v2ray add 添加配置，使用 v2ray change v2ray info v2ray del 来 (更改、查看、删除) 配置即可。
 `提醒，如果只匹配到一个配置时则自动选择该配置，否则将显示匹配到的配置列表，要求选择其中一个配置`
+
+## add
+
+#### add 参数是用来添加配置的
+
+备注：可选参数中使用 auto 代替即是让脚本自动化处理相关参数
+
+用法：`v2ray add [protocol] [args... | auto]`
+
+举例：
+v2ray add
+v2ray add h2
+v2ray add ws
+v2ray add ss
+v2ray add tcp
+v2ray add kcpd
+
+提醒，当 `可选参数` 不存在时，即默认为 auto，仅 *TLS 协议配置的域名无法自动处理。
+
+例如，`v2ray add tcp` 等于 `v2ray add tcp auto auto auto`
+
+
+
+#### 添加一个 VMess-(TCP/mKCP/QUIC) 配置
+可选参数：端口，UUID，伪装类型
+用法：v2ray add [tcp | kcp | quic] [port] [uuid] [type]
+举例：
+
+v2ray add tcp -> 添加一个 VMess-TCP 配置
+
+v2ray add kcp -> 添加一个 VMess-mKCP 配置
+
+v2ray add quic -> 添加一个 VMess-QUIC 配置
+
+v2ray add tcp 233 auto http -> 端口使用 233，伪装类型使用 http
+
+v2ray add kcp 234 auto dtls -> 端口使用 234，伪装类型使用 dtls
+
+v2ray add quic 235 auto wechat-video -> 端口使用 235，伪装类型使用 wechat-video
+
+
+#### 添加一个 VMess-(TCP/mKCP/QUIC) 动态端口配置
+可选参数：端口，UUID，伪装类型，动态开始端口，动态结束端口
+用法：v2ray add [tcpd | kcpd | quicd] [port] [uuid] [type] [start] [end]
+举例：
+
+v2ray add tcpd -> 添加一个 VMess-TCP 动态端口配置
+
+v2ray add kcpd -> 添加一个 VMess-mKCP 动态端口配置
+
+v2ray add quicd -> 添加一个 VMess-QUIC 动态端口配置
+
+v2ray add tcpd 223 auto http 2333 3333 -> 端口使用 233，伪装类型使用 http，动态端口使用 2333-3333
+
+v2ray add kcpd auto auto dtls 2333 2444 -> 伪装类型使用 dtls，动态端口 2333-2444
+
+v2ray add quicd 456 auto dtls 4567 5678 -> 端口使用 456，伪装类型使用 dtls，动态端口使用 4567-5678
+
